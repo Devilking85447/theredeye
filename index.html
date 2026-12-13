@@ -3,17 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Universe To Pahari Translator - Duniya Ki Har Boli Ab Pahari Me</title>
-<meta name="description" content="Universe To Pahari Translator - Hindi, English aur duniya ki kisi bhi bhasha ko Pahari me translate karo. Pahari bhi duniya ki har bhasha me. Free Forever.">
+<title>Universe To Pahari Translator - World To Pahari | Learn All India & World Languages</title>
+<meta name="description" content="Universe To Pahari Translator - Translate any India language and any world language to Pahari and Pahari to any language. Free Forever.">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5157002191956769" crossorigin="anonymous"></script>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#0a0a0a;color:#fff;font-family:system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:#0a0a0a;color:#fff;font-family:system-ui,sans-serif;-webkit-user-select:none;user-select:none}
 body.light{background:#f5f5f5;color:#111}body.light .card,body.light .top{background:#fff;color:#111;border-color:#ddd}body.light input,body.light textarea,body.light select{background:#fff;color:#111;border-color:#ddd}
 .top{background:#111;border-bottom:1px solid #222;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
 .top b{color:#ff2a2a;letter-spacing:1px}.top a{color:#ccc;text-decoration:none;font-size:13px;margin-left:10px}
 .wrap{max-width:480px;margin:0 auto;padding:18px 16px 80px}
 .card{background:#151515;border:1px solid #242424;border-radius:16px;padding:20px;margin-bottom:16px}
-input,textarea,select{width:100%;padding:12px;margin:8px 0;background:#0f0f0f;border:1px solid #2a2a2a;color:#fff;border-radius:10px;outline:none}
+input,textarea,select{width:100%;padding:12px;margin:8px 0;background:#0f0f0f;border:1px solid #2a2a2a;color:#fff;border-radius:10px;outline:none;-webkit-user-select:text;user-select:text}
 button{width:100%;padding:13px;border:0;border-radius:10px;background:#ff2a2a;color:#fff;font-weight:700;cursor:pointer;margin-top:8px}
 button.gray{background:#222}body.light button.gray{background:#eee;color:#111}
 .small{font-size:12px;color:#888}.hide{display:none}
@@ -31,102 +31,37 @@ button.gray{background:#222}body.light button.gray{background:#eee;color:#111}
 .setting-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #242424}
 .switch{width:50px;height:26px;background:#333;border-radius:20px;position:relative;cursor:pointer;flex-shrink:0}
 .switch.on{background:#00c853}.switch::after{content:'';width:22px;height:22px;background:#fff;border-radius:50%;position:absolute;top:2px;left:2px;transition:0.2s}.switch.on::after{left:26px}
+.type-label{font-size:14px;color:#fff;font-weight:700;display:flex;align-items:center;gap:6px;margin:8px 0 2px}
+.type-label span{font-size:18px}
+.article{background:#151515;border:1px solid #242424;border-radius:16px;padding:22px;margin-bottom:16px;color:#ddd;line-height:1.9;font-size:14px}
+.article h1,.article h2{color:#fff;line-height:1.4}.article h2{margin-top:28px;color:#ff2a2a}.article ul{padding-left:20px}.article li{margin-bottom:6px}
 </style>
 </head>
 <body>
-<div class="top"><b>UNIVERSE TO PAHARI</b><div><a href="#" onclick="showPage('translator')">Translator</a><a href="#" onclick="showPage('blog')">Blog</a><a href="#" onclick="showPage('settings')">⚙️ Settings</a></div></div>
+<div class="top"><b>UNIVERSE TO PAHARI</b><div><a href="#" onclick="showPage('translator')">Translator</a><a href="#" onclick="showPage('blog')">Blog</a><a href="#" onclick="showPage('settings')">Settings</a></div></div>
 
 <div class="wrap">
 
-<!-- MAIN PAGE = TRANSLATOR - BINA LOGIN KE KHULA -->
 <div id="translatorPage">
-<div class="trans-head"><h1>🌍 UNIVERSE TO PAHARI TRANSLATOR</h1><p>Duniya Ki Har Boli ↔ Pahari • Free Forever • No Login Needed</p></div>
+<div class="trans-head"><h1>🌍 UNIVERSE TO PAHARI TRANSLATOR</h1><p>World To Pahari • Pahari To World • Learn All India & World Languages • Free Forever • No Login Needed</p></div>
 
-<div class="adBox"><div class="adLabel">ADVERTISEMENT</div>
-<ins class="adsbygoogle" style="display:inline-block;width:320px;height:100px" data-ad-client="ca-pub-5157002191956769" data-ad-slot="1111111111"></ins>
-<script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+<div class="adBox"><div class="adLabel">ADVERTISEMENT</div><ins class="adsbygoogle" style="display:inline-block;width:320px;height:100px" data-ad-client="ca-pub-5157002191956769" data-ad-slot="1111111111"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
 
 <div class="card">
 <div class="row2">
-<div><label class="small">Mode</label><select id="mode"><option value="toPahari">🌍 Duniya → Pahari</option><option value="fromPahari">🏔️ Pahari → Duniya</option></select></div>
-<div><label class="small">Duniya Ki Language</label><select id="lang"><option value="en">English</option><option value="hi">Hindi</option><option value="es">Spanish</option><option value="fr">French</option><option value="de">German</option><option value="it">Italian</option><option value="pt">Portuguese</option><option value="ru">Russian</option><option value="ja">Japanese</option><option value="ko">Korean</option><option value="ar">Arabic</option><option value="zh">Chinese</option></select></div>
-</div>
-<label class="small">Type Karo - Apne Phone Ke Keyboard Se</label>
-<textarea id="input" placeholder="Yaha likho... Jaise: How are you? / Aap kaise ho? / Ke haal cha?"></textarea>
-<div class="live" id="live">Live Pahari yaha dikhegi jab tum type karoge...</div>
-<button onclick="translateNow()">Translate Karo ➜</button>
-<div class="out" id="output">Yaha jawab aayega...</div>
-<div style="display:flex;gap:10px"><button class="gray" onclick="speakOut()">🔊 Suno</button><button class="gray" onclick="copyOut()">📋 Copy</button><button class="gray" onclick="clearAll()">🗑️ Clear</button></div>
-<div class="chips">
-<button onclick="quick('How are you?')">How are you?</button>
-<button onclick="quick('Where are you from?')">Where are you from?</button>
-<button onclick="quick('I love Himachal')">I love Himachal</button>
-<button onclick="quick('Thank you very much')">Thank you</button>
-<button onclick="quick('Where is the hotel?')">Hotel kaha hai?</button>
-<button onclick="quick('What is your name?')">Your name?</button>
-</div>
-</div>
-
-<div class="adBox"><div class="adLabel">ADVERTISEMENT</div>
-<ins class="adsbygoogle" style="display:inline-block;width:320px;height:100px" data-ad-client="ca-pub-5157002191956769" data-ad-slot="2222222222"></ins>
-<script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
-
-<div class="card"><h3>🏔️ Pahari Seekho - Tourist Ke Liye</h3>
-<p class="small">1. Ke haal cha? = How are you?<br>2. Tusaara naa ke hai? = What is your name?<br>3. Tusa kitho aaye? = Where are you from?<br>4. Miki bhukh lagi hai = I am hungry<br>5. Hotel kitha hai? = Where is hotel?<br>6. Ye kinne da hai? = How much is this?<br><br>Pahari Himachal Pradesh ki boli hai. Is translator se duniya ki koi bhi bhasha Pahari me aur Pahari duniya ki kisi bhi bhasha me translate ho jati hai.</p>
-<button class="gray" onclick="showPage('blog')">📖 Pahari Blog Padho</button></div>
-</div>
-
-<div id="blogPage" class="hide">
-<div class="card"><h2>📖 Pahari Blog - Learn Pahari</h2><p class="small">Real stories and helpful guides from Himachal Pradesh.</p></div>
-<div class="card"><h3>1. Pahari Kya Hai? Himachal Ki Boli</h3><p>Pahari Himachal Pradesh ki lokpriya boli hai. Har district me thodi alag hoti hai - Kangri, Kulluvi, Mandiyali, Chambyali. Is translator se aap Pahari seekh sakte ho.</p></div>
-<div class="card"><h3>2. Tourist Ke Liye 20 Pahari Sentences</h3><p>Ke haal cha? - How are you? Tusa kitho aaye? - Where are you from? Hotel kitha hai? - Where is hotel? Ye kinne da hai? - How much is this? Miki bhukh lagi hai - I am hungry.</p></div>
-<div class="card"><h3>3. Top 10 Places To Visit In Himachal Pradesh</h3><p>Shimla, Manali, Kufri, Solan, Mandi, Dharamshala, Kasol, Spiti Valley, Dalhousie and Chamba. Best time March to June and December to February for snowfall.</p></div>
-<div class="card"><h3>4. Himachali Culture, Food & Festivals</h3><p>Himachal is famous for Nati dance, woolen caps, Kullu Dussehra and Mandi Shivratri. Traditional dishes are Dham, Siddu, Tudkiya Bhath.</p></div>
-</div>
-
-<div id="settingsPage" class="hide">
-<div class="card"><h2>⚙️ Settings</h2><p class="small">No Login Needed - Sab Free Hai</p></div>
-<div class="card"><h3>🎨 Appearance</h3><div class="setting-row"><span>Dark / Light Theme</span><button style="width:120px" class="gray" onclick="toggleTheme()" id="themeBtn">Light Theme</button></div><label class="small">Language</label><select id="langSelect" onchange="changeLanguage()"><option value="en">English</option><option value="hi">Hindi - हिन्दी</option></select><p class="small" id="langStatus">Language: English</p></div>
-<div class="card"><h3>ℹ️ About App</h3><p class="small"><b>App Name:</b> Universe To Pahari Translator<br><b>Version:</b> 1.0.0<br><b>Owner:</b> binnu0117@gmail.com<br><b>Location:</b> Kufri, Himachal Pradesh, India</p><button class="gray" onclick="showPage('about')">About Us</button><button class="gray" onclick="showPage('privacy')">Privacy Policy</button><button class="gray" onclick="showPage('terms')">Terms</button><button class="gray" onclick="showPage('contact')">Contact Us</button></div>
-</div>
-
-<div id="aboutPage" class="hide"><div class="card"><h2>About Us</h2><p>Universe To Pahari Translator - Duniya ki har bhasha ko Pahari me aur Pahari ko duniya ki har bhasha me translate karne wala pehla tool. Started from Himachal Pradesh, India. Our goal is to save Pahari language and connect Himachal to the world.</p><p>Email: binnu0117@gmail.com<br>Location: Kufri, Himachal Pradesh, India</p></div></div>
-<div id="privacyPage" class="hide"><div class="card"><h2>Privacy Policy</h2><p>Last Updated: December 2026</p><p>We do not collect personal data for translator. Translation happens in your browser. We never ask for OTP, Bank Details, Password. For ads, Google AdSense may use cookies. Contact: binnu0117@gmail.com</p></div></div>
-<div id="termsPage" class="hide"><div class="card"><h2>Terms & Conditions</h2><p>1. This translator is free for all. 2. Be respectful. 3. No OTP / Bank details share. 4. Free Forever - No Premium. 5. Translation is for learning purpose, 100% accuracy not guaranteed for all dialects.</p></div></div>
-<div id="contactPage" class="hide"><div class="card"><h2>Contact Us</h2><p>Email: binnu0117@gmail.com<br>Location: Kufri, HP, India</p><input id="contactName" placeholder="Your Name"><input id="contactEmail" placeholder="Your Email"><textarea id="contactMsg" placeholder="Your Message..."></textarea><button onclick="sendContact()">Send Message</button><p id="contactDone" class="small"></p></div></div>
-
-</div>
-
-<div class="footer">
-<a href="#" onclick="showPage('about')">About Us</a> | <a href="#" onclick="showPage('privacy')">Privacy Policy</a> | <a href="#" onclick="showPage('terms')">Terms</a> | <a href="#" onclick="showPage('contact')">Contact</a> | <a href="#" onclick="showPage('translator')">Translator</a> | <a href="#" onclick="showPage('blog')">Blog</a>
-<br><br>© 2026 Universe To Pahari Translator - All Rights Reserved.
-</div>
-
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-// API KEY - WAHI PURANI WALI, HATAYI NAHI HAI
-const firebaseConfig = { apiKey: "AIzaSyAE0gpHzcFlWtJsh8L6PPobJrQd2EhMfJ0", authDomain: "theredeye-village.firebaseapp.com", databaseURL: "https://theredeye-village-default-rtdb.firebaseio.com", projectId: "theredeye-village", storageBucket: "theredeye-village.firebasestorage.app", messagingSenderId: "1009539974986", appId: "1:1009539974986:web:cbf897f24a92399dd1e3b3" };
-const app = initializeApp(firebaseConfig);
-window.auth = getAuth(app);
-window.db = getFirestore(app);
-</script>
-
-<script>
-function showPage(p){ ['translatorPage','blogPage','aboutPage','privacyPage','termsPage','contactPage','settingsPage'].forEach(id=>document.getElementById(id).classList.add('hide')); if(p==='translator')document.getElementById('translatorPage').classList.remove('hide'); if(p==='blog')document.getElementById('blogPage').classList.remove('hide'); if(p==='about')document.getElementById('aboutPage').classList.remove('hide'); if(p==='privacy')document.getElementById('privacyPage').classList.remove('hide'); if(p==='terms')document.getElementById('termsPage').classList.remove('hide'); if(p==='contact')document.getElementById('contactPage').classList.remove('hide'); if(p==='settings')document.getElementById('settingsPage').classList.remove('hide'); window.scrollTo(0,0); }
-function sendContact(){ document.getElementById('contactDone').innerText='Thank you! Your message has been sent.'; document.getElementById('contactDone').style.color='#00ff88'; }
-function toggleTheme(){ const isLight = document.body.classList.toggle('light'); localStorage.setItem('gtw_theme', isLight ? 'light' : 'dark'); document.getElementById('themeBtn').innerText = isLight ? 'Dark Theme' : 'Light Theme'; }
-function changeLanguage(){ const lang = document.getElementById('langSelect').value; localStorage.setItem('gtw_lang', lang); document.getElementById('langStatus').innerText = lang==='hi' ? 'Bhasha: Hindi' : 'Language: English'; }
-if(localStorage.getItem('gtw_theme')==='light'){ document.body.classList.add('light'); }
-const dict={"how are you":"Ke haal cha tusaara?","what is your name":"Tusaara naa ke hai?","where are you from":"Tusa kitho aaye?","i love himachal":"Miki Himachal bada changa lagda","i love you":"Miki tusa changa lagde","thank you very much":"Bada bada dhanyavad","thank you":"Dhanyavad","where is the hotel":"Hotel kitha hai?","where is food":"Khaana kitha milu?","how much is this":"Ye kinne da hai?","good morning":"Shubh prabhat, ke haal cha?","i am fine":"Main thik haan","i am hungry":"Miki bhukh lagi hai","please help me":"Kirpa karke meri madad karo","beautiful":"Bada sundar","friend":"Dost / Yaar","water":"Paani","food":"Khaana","house":"Ghar","mountain":"Pahaad","aap kaise ho":"Ke haal cha tusaara?","aapka naam kya hai":"Tusaara naa ke hai?","aap kahan se ho":"Tusa kitho aaye?","mujhe himachal pasand hai":"Miki Himachal bada changa lagda","dhanyavad":"Dhanyavad","hotel kahan hai":"Hotel kitha hai?","khana kahan milega":"Khaana kitha milu?"};
-function clearAll(){document.getElementById("input").value="";document.getElementById("output").innerText="Yaha jawab aayega...";document.getElementById("live").innerText="Live Pahari yaha dikhegi...";}
-function quick(t){document.getElementById("input").value=t;translateNow();}
-document.getElementById("input").addEventListener("input",liveTranslate);
-function liveTranslate(){let text=document.getElementById("input").value.trim().toLowerCase();let live=document.getElementById("live");if(!text){live.innerText="Live Pahari yaha dikhegi...";return;}if(dict[text]){live.innerText="Live Pahari: "+dict[text];return;}let words=text.split(" ");let out=words.map(w=>dict[w]||w).join(" ");live.innerText="Live Pahari: "+out;}
-async function translateNow(){let raw=document.getElementById("input").value.trim();let text=raw.toLowerCase();let mode=document.getElementById("mode").value;let lang=document.getElementById("lang").value;let out=document.getElementById("output");if(!text){out.innerText="Pehle kuch likho bhai!";return;}out.innerText="Translating... ⏳";if(dict[text]){out.innerText=dict[text];return;}try{let from=mode==="toPahari"?lang:"en";let to=mode==="toPahari"?"en":lang;let res=await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(raw)}&langpair=${from}|${to}`);let data=await res.json();let tr=data.responseData.translatedText||"";if(mode==="toPahari"){let p=tr.replace(/you/gi,"tusa").replace(/where/gi,"kitha").replace(/what/gi,"ke");out.innerText=p+"\n\n(English: "+tr+")";}else{out.innerText=tr;}}catch(e){out.innerText="Network slow hai, dobara try karo bhai";}}
-function speakOut(){let t=document.getElementById("output").innerText;let u=new SpeechSynthesisUtterance(t);u.lang='hi-IN';speechSynthesis.speak(u);}
-function copyOut(){navigator.clipboard.writeText(document.getElementById("output").innerText);alert("Copy ho gaya bhai! Ab WhatsApp pe paste kar do.");}
-</script>
-</body>
-</html>
+<div><label class="small">Choose Language</label><select id="fromLang">
+<option value="en">English - USA / UK</option><option value="pahari">Pahari - Himachal Pradesh</option>
+<option value="hi">Hindi - India</option><option value="bn">Bengali - West Bengal</option><option value="te">Telugu - Andhra / Telangana</option><option value="mr">Marathi - Maharashtra</option><option value="ta">Tamil - Tamil Nadu</option><option value="gu">Gujarati - Gujarat</option><option value="ur">Urdu - India / Pakistan</option><option value="kn">Kannada - Karnataka</option><option value="ml">Malayalam - Kerala</option><option value="or">Odia - Odisha</option><option value="pa">Punjabi - Punjab</option><option value="as">Assamese - Assam</option><option value="ne">Nepali - Nepal / Sikkim</option><option value="sa">Sanskrit - India</option><option value="ks">Kashmiri - Kashmir</option><option value="sd">Sindhi - Sindhi</option><option value="doi">Dogri - Jammu</option><option value="mni">Manipuri - Manipur</option><option value="kok">Konkani - Goa</option><option value="mai">Maithili - Bihar</option><option value="sat">Santali - Jharkhand</option><option value="bo">Bodo - Assam</option>
+<option value="kangri">Kangri - Kangra</option><option value="kulluvi">Kulluvi - Kullu</option><option value="mandiyali">Mandiyali - Mandi</option><option value="chambyali">Chambyali - Chamba</option><option value="mahasu">Mahasu Pahari - Shimla</option><option value="bilaspuri">Bilaspuri - Bilaspur</option><option value="hamirpuri">Hamirpuri - Hamirpur</option><option value="sirmauri">Sirmauri - Sirmaur</option><option value="kinnauri">Kinnauri - Kinnaur</option><option value="lahauli">Lahauli - Lahaul</option>
+<option value="bhili">Bhili - MP / Rajasthan</option><option value="gondi">Gondi - MP / Chhattisgarh</option><option value="khandeshi">Khandeshi - Maharashtra</option><option value="chhattisgarhi">Chhattisgarhi - Chhattisgarh</option><option value="bhojpuri">Bhojpuri - Bihar / UP</option><option value="magahi">Magahi - Bihar</option><option value="angika">Angika - Bihar</option><option value="bajjika">Bajjika - Bihar</option><option value="rajasthani">Rajasthani - Rajasthan</option><option value="marwari">Marwari - Rajasthan</option><option value="mewari">Mewari - Rajasthan</option><option value="hadoti">Hadoti - Rajasthan</option><option value="haryanvi">Haryanvi - Haryana</option><option value="bagheli">Bagheli - MP</option><option value="bundeli">Bundeli - MP / UP</option><option value="awadhi">Awadhi - UP</option><option value="braj">Braj Bhasha - UP</option><option value="kanauji">Kanauji - UP</option><option value="kumaoni">Kumaoni - Uttarakhand</option><option value="garhwali">Garhwali - Uttarakhand</option><option value="jaunsari">Jaunsari - Uttarakhand</option><option value="tulu">Tulu - Karnataka</option><option value="kodava">Kodava - Karnataka</option><option value="kurukh">Kurukh - Jharkhand</option><option value="mundari">Mundari - Jharkhand</option><option value="ho">Ho - Jharkhand</option><option value="khasi">Khasi - Meghalaya</option><option value="garo">Garo - Meghalaya</option><option value="mizo">Mizo - Mizoram</option><option value="naga">Naga - Nagaland</option><option value="tripuri">Tripuri - Tripura</option><option value="lepcha">Lepcha - Sikkim</option><option value="bhutia">Bhutia - Sikkim</option><option value="ladakhi">Ladakhi - Ladakh</option><option value="halbi">Halbi - Chhattisgarh</option><option value="kui">Kui - Odisha</option><option value="sora">Sora - Odisha</option><option value="korku">Korku - MP</option><option value="vasavi">Vasavi - Gujarat</option><option value="katchi">Kutchi - Gujarat</option><option value="karbi">Karbi - Assam</option><option value="dimasa">Dimasa - Assam</option><option value="mising">Mising - Assam</option><option value="rabha">Rabha - Assam</option><option value="thadou">Thadou - Manipur</option><option value="tangkhul">Tangkhul - Manipur</option><option value="chakma">Chakma - Mizoram</option>
+<option value="ps">Pashto - Pakistan / Afghanistan</option><option value="si">Sinhala - Sri Lanka</option><option value="zh">Chinese - China</option><option value="ja">Japanese - Japan</option><option value="ko">Korean - Korea</option><option value="th">Thai - Thailand</option><option value="vi">Vietnamese - Vietnam</option><option value="id">Indonesian - Indonesia</option><option value="ms">Malay - Malaysia</option><option value="km">Khmer - Cambodia</option><option value="lo">Lao - Laos</option><option value="my">Burmese - Myanmar</option><option value="fil">Filipino - Philippines</option><option value="mn">Mongolian - Mongolia</option>
+<option value="ar">Arabic - Arab Countries</option><option value="fa">Persian - Iran</option><option value="he">Hebrew - Israel</option><option value="tr">Turkish - Turkey</option><option value="az">Azerbaijani - Azerbaijan</option><option value="ka">Georgian - Georgia</option><option value="hy">Armenian - Armenia</option><option value="ku">Kurdish - Kurdistan</option>
+<option value="es">Spanish - Spain / Mexico</option><option value="fr">French - France</option><option value="de">German - Germany</option><option value="it">Italian - Italy</option><option value="pt">Portuguese - Portugal / Brazil</option><option value="ru">Russian - Russia</option><option value="nl">Dutch - Netherlands</option><option value="sv">Swedish - Sweden</option><option value="no">Norwegian - Norway</option><option value="da">Danish - Denmark</option><option value="fi">Finnish - Finland</option><option value="pl">Polish - Poland</option><option value="uk">Ukrainian - Ukraine</option><option value="ro">Romanian - Romania</option><option value="cs">Czech - Czech</option><option value="hu">Hungarian - Hungary</option><option value="el">Greek - Greece</option><option value="bg">Bulgarian - Bulgaria</option><option value="hr">Croatian - Croatia</option><option value="sr">Serbian - Serbia</option><option value="sk">Slovak - Slovakia</option><option value="sl">Slovenian - Slovenia</option><option value="lt">Lithuanian - Lithuania</option><option value="lv">Latvian - Latvia</option><option value="et">Estonian - Estonia</option><option value="ga">Irish - Ireland</option><option value="cy">Welsh - Wales</option><option value="eu">Basque - Spain</option><option value="ca">Catalan - Spain</option><option value="sq">Albanian - Albania</option>
+<option value="sw">Swahili - Africa</option><option value="am">Amharic - Ethiopia</option><option value="so">Somali - Somalia</option><option value="ha">Hausa - Nigeria</option><option value="yo">Yoruba - Nigeria</option><option value="ig">Igbo - Nigeria</option><option value="zu">Zulu - South Africa</option><option value="xh">Xhosa - South Africa</option><option value="af">Afrikaans - South Africa</option>
+<option value="haw">Hawaiian - Hawaii</option><option value="mi">Maori - New Zealand</option><option value="sm">Samoan - Samoa</option>
+</select></div>
+<div><label class="small">Choose</label><select id="toLang">
+<option value="pahari">Pahari - Himachal Pradesh</option><option value="en">English - USA / UK</option>
+<option value="hi">Hindi - India</option><option value="bn">Bengali - West Bengal</option><option value="te">Telugu - Andhra / Telangana</option><option value="mr">Marathi - Maharashtra</option><option value="ta">Tamil - Tamil Nadu</option><option value="gu">Gujarati - Gujarat</option><option value="ur">Urdu - India / Pakistan</option><option value="kn">Kannada - Karnataka</option><option value="ml">Malayalam - Kerala</option><option value="or">Odia - Odisha</option><option value="pa">Punjabi - Punjab</option><option value="as">Assamese - Assam</option><option value="ne">Nepali - Nepal / Sikkim</option><option value="sa">Sanskrit - India</option><option value="ks">Kashmiri - Kashmir</option><option value="sd">Sindhi - Sindhi</option><option value="doi">Dogri - Jammu</option><option value="mni">Manipuri - Manipur</option><option value="kok">Konkani - Goa</option><option value="mai">Maithili - Bihar</option><option value="sat">Santali - Jharkhand</option><option value="bo">Bodo - Assam</option>
+<option value="kangri">Kangri - Kangra</option><option value="kulluvi">Kulluvi - Kullu</option><option value="mandiyali">Mandiyali - Mandi</option><option value="chambyali">Chambyali - Chamba</option><option value="mahasu">Mahasu Pahari - Shimla</option><option value="bilaspuri">Bilaspuri - Bilaspur</option><option value="hamirpuri">Hamirpuri - Hamirpur</option><option value="sirmauri">Sirmauri - Sirmaur</option><option value="kinnauri">Kinnauri - Kinnaur</option><option value="lahauli">Lahauli - Lahaul</option>
+<option value="bhili">Bhili - MP / Rajasthan</option><option value="gondi">Gondi - MP / Chhattisgarh</option><option value="khandeshi">Khandeshi - Maharashtra</option><option value="chhattisgarhi">Chhattisgarhi - Chhattisgarh</option><option value="bhojpuri">Bhojpuri - Bihar / UP</option><option value="magahi">Magahi - Bihar</option><option value="angika">Angika - Bihar</option><option value="bajjika">Bajjika - Bihar</option><option value="rajasthani">Rajasthani - Rajasthan</option><option value="mar
