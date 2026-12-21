@@ -23,7 +23,7 @@ button.gray{background:#222}body.light button.gray{background:#eee;color:#111}
 .trans-head h1{margin:0;font-size:24px}.trans-head p{margin:8px 0 0;color:#e9d5ff;font-size:13px}
 .out{background:#0f0f0f;border:1px solid #2a2a2a;border-radius:12px;padding:14px;min-height:75px;font-size:19px;line-height:1.6;margin-top:10px;white-space:pre-line}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.chips button{background:#222;color:#fff;padding:8px 12px;border-radius:20px;font-size:13px;width:auto;margin-top:0}
-.live{font-size:13px;color:#a5b4fc;margin-top:6px}.row2{display:flex;gap:10px}.row2>*{flex:1}
+.row2{display:flex;gap:10px}.row2>*{flex:1}
 .setting-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #242424}
 .type-label{font-size:14px;font-weight:700;display:flex;gap:6px;margin:8px 0 2px}.type-label span{font-size:18px}
 .article{background:#151515;border:1px solid #242424;border-radius:16px;padding:22px;margin-bottom:16px;color:#ddd;line-height:1.9;font-size:14px}.article h1,.article h2{color:#fff}.article h2{margin-top:28px;color:#ff2a2a}
@@ -56,7 +56,6 @@ button.gray{background:#222}body.light button.gray{background:#eee;color:#111}
 <div class="row2"><div><label class="small">Choose Language</label><select id="fromLang"><option value="en">English</option></select></div><div><label class="small">Choose</label><select id="toLang"><option value="pahari">Pahari</option></select></div></div>
 <div class="type-label">TYPE <span>→</span></div>
 <textarea id="input" placeholder="Write here..."></textarea>
-<div class="live" id="live"></div>
 <button onclick="translateNow()">Translate →</button>
 <div class="out" id="output"></div>
 <div style="display:flex;gap:10px"><button class="gray" onclick="speakOut()">🔊 Listen</button><button class="gray" onclick="copyOut()">📋 Copy</button><button class="gray" onclick="clearAll()">🗑️ Clear</button></div>
@@ -239,11 +238,52 @@ const dict={
 "house":"Ghar",
 "mountain":"Pahaad"
 };
-function clearAll(){document.getElementById("input").value="";document.getElementById("output").innerText="";document.getElementById("live").innerText="";}
+function clearAll(){document.getElementById("input").value="";document.getElementById("output").innerText="";}
 function quick(t){document.getElementById("input").value=t;translateNow();}
-document.getElementById("input").addEventListener("input",liveTranslate);
-function liveTranslate(){let text=document.getElementById("input").value.trim().toLowerCase();let live=document.getElementById("live");if(!text){live.innerText="";return;}if(dict[text]){live.innerText=dict[text];return;}let words=text.split(" ");let out=words.map(w=>dict[w]||w).join(" ");if(out!==text)live.innerText=out;else live.innerText="";}
-async function translateNow(){let raw=document.getElementById("input").value.trim();let text=raw.toLowerCase();let fromLang=document.getElementById("fromLang").value;let toLang=document.getElementById("toLang").value;let out=document.getElementById("output");if(!text){out.innerText="";return;}out.innerText="...";if(toLang==="pahari"&&dict[text]){out.innerText=dict[text];return;}try{let from=fromLang==="pahari"?"hi":fromLang;let to=toLang==="pahari"?"hi":toLang;let res=await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(raw)}&langpair=${from}|${to}`);let data=await res.json();let tr=data.responseData.translatedText||"";if(toLang==="pahari"){out.innerText=tr.replace(/you/gi,"tusa").replace(/where/gi,"kitha").replace(/what/gi,"ke");}else{out.innerText=tr;}}catch(e){out.innerText="";}}
+async function translateNow(){
+  let raw=document.getElementById("input").value.trim();
+  let text=raw.toLowerCase();
+  let fromLang=document.getElementById("fromLang").value;
+  let toLang=document.getElementById("toLang").value;
+  let out=document.getElementById("output");
+  if(!text){out.innerText="";return;}
+  out.innerText="...";
+  if(toLang==="pahari"){
+    if(dict[text]){out.innerText=dict[text];return;}
+    let words=text.split(" ");
+    let mapped=words.map(w=>dict[w]||w).join(" ");
+    if(mapped!==text){out.innerText=mapped;return;}
+    if(fromLang!=="en" && fromLang!=="hi"){
+      try{
+        let res=await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(raw)}&langpair=${fromLang}|en`);
+        let data=await res.json();
+        let eng=(data.responseData.translatedText||"").toLowerCase();
+        if(dict[eng]){out.innerText=dict[eng];return;}
+        let ew=eng.split(" ");
+        let m2=ew.map(w=>dict[w]||w).join(" ");
+        out.innerText=m2;
+        return;
+      }catch(e){}
+    }
+    out.innerText=mapped;
+    return;
+  }
+  if(fromLang==="pahari"){
+    let hindiText=raw;
+    for(let k in dict){ if(dict[k].toLowerCase()===text){ hindiText=k; break; } }
+    try{
+      let res=await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(hindiText)}&langpair=en|${toLang}`);
+      let data=await res.json();
+      out.innerText=data.responseData.translatedText||"";
+    }catch(e){out.innerText="";}
+    return;
+  }
+  try{
+    let res=await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(raw)}&langpair=${fromLang}|${toLang}`);
+    let data=await res.json();
+    out.innerText=data.responseData.translatedText||"";
+  }catch(e){out.innerText="";}
+}
 function speakOut(){let t=document.getElementById("output").innerText;if(!t)return;let u=new SpeechSynthesisUtterance(t);u.lang='hi-IN';speechSynthesis.speak(u);}
 function copyOut(){let t=document.getElementById("output").innerText;if(!t)return;navigator.clipboard.writeText(t);alert("Copied!");}
 </script>
